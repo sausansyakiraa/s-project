@@ -1,152 +1,779 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sausan Syakira R — Personal Profile</title>
+  <meta
+    name="description"
+    content="Profil pribadi Sausan Syakira R, mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung angkatan 2024 semester 5."
+  />
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F0F12" media="(prefers-color-scheme: dark)" />
 
-    <title>Profil Diri - Sausan Syakira R</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sausan Syakira R — Personal Profile" />
+  <meta
+    property="og:description"
+    content="Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung angkatan 2024 semester 5."
+  />
+  <meta property="og:image" content="images/foto-saya.jpg" />
 
-    <meta
-      name="description"
-      content="Halaman profil diri Sausan Syakira R, mahasiswa Teknik Informatika."
-    />
+  <!-- Favicon SVG Inline -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23FAFAF7'%3ESS%3C/text%3E%3C/svg%3E"
+  />
 
-    <meta property="og:title" content="Profil Diri - Sausan Syakira R" />
-    <meta
-      property="og:description"
-      content="Halaman profil diri Sausan Syakira R, mahasiswa Teknik Informatika."
-    />
-    <meta property="og:image" content="images/foto-saya.jpg" />
+  <!-- Google Fonts: Fraunces (Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Prevent theme flash before CSS paints -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ssr-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
+  <!-- Relative stylesheet path for subfolder deployment -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Skip Link untuk Aksesibilitas Keyboard -->
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
-  <body>
-    <header>
-      <h1>SAUSAN SYAKIRA R</h1>
-      <p>PERSONAL PROFILE</p>
-    </header>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
 
-    <nav aria-label="Navigasi utama">
-      <a href="#profil">Profil</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#matakuliah">Mata Kuliah</a>
-    </nav>
+  <!-- Custom Cursor (hanya aktif di perangkat mouse / hover: hover & pointer: fine) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
-    <main>
-      <section id="profil" class="profil">
+  <!-- =========================================================
+       HEADER & STICKY NAVBAR
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#beranda" class="navbar__brand" aria-label="Beranda Sausan Syakira R">
+        <span class="navbar__logo">SSR</span>
+        <span class="navbar__label">Personal Profile</span>
+      </a>
 
-    <div class="profil-text">
-        <h2>Halo, saya Sausan!</h2>
+      <nav class="navbar__nav" id="primary-nav" aria-label="Navigasi utama">
+        <ul class="navbar__list">
+          <li><a href="#beranda" class="navbar__link is-active" data-nav-link>Beranda</a></li>
+          <li><a href="#tentang" class="navbar__link" data-nav-link>Tentang</a></li>
+          <li><a href="#matakuliah" class="navbar__link" data-nav-link>Mata Kuliah</a></li>
+          <li><a href="#proyek" class="navbar__link" data-nav-link>Proyek</a></li>
+          <li><a href="#kontak" class="navbar__link" data-nav-link>Kontak</a></li>
+        </ul>
+      </nav>
 
-        <p>
-            Saya adalah mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung Tahun Angkatan 2024. Saya termasuk orang yang mudah tertarik pada
-            suatu hal dan biasanya akan terus melakukannya ketika sudah
-            menyukainya.
-        </p>
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Ganti ke mode gelap"
+          aria-pressed="false"
+        >
+          <!-- Sun Icon -->
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon -->
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
 
+        <button
+          type="button"
+          class="icon-btn navbar__hamburger"
+          id="nav-toggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <div class="profil-foto">
-        <img src="images/foto-saya.jpg" alt="Foto diri Sausan Syakira">
+  <main id="main-content">
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section id="beranda" class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__blob hero__blob--primary"></div>
+        <div class="hero__blob hero__blob--secondary"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <!-- Teks Hero (di desktop kiri, di mobile di bawah foto) -->
+        <div class="hero__content" data-reveal>
+          <p class="hero__eyebrow">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            Personal Profile &middot; Teknik Informatika
+          </p>
+
+          <h1 class="hero__title">
+            Halo, saya <span class="hero__title-accent">Sausan</span>
+          </h1>
+
+          <p class="hero__typewriter" aria-live="polite">
+            <span class="hero__typewriter-text" id="typewriter-text">Mahasiswa Teknik Informatika</span>
+            <span class="hero__typewriter-cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero__subtitle">
+            <strong>Sausan Syakira R</strong> &mdash; Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung, angkatan 2024, semester 5.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#matakuliah" class="btn btn--primary" data-magnetic>
+              <span>Lihat Mata Kuliah</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#kontak" class="btn btn--secondary" data-magnetic>
+              <span>Hubungi Saya</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto Profil (di mobile di atas teks, di desktop di kanan) -->
+        <div class="hero__visual" data-reveal data-reveal-delay="120">
+          <div class="hero__photo-wrap">
+            <div class="hero__photo-glow" aria-hidden="true"></div>
+            <div class="hero__photo-offset" aria-hidden="true"></div>
+            <figure class="hero__photo-frame" id="profile-photo-frame">
+              <picture>
+                <source srcset="images/foto-saya.webp" type="image/webp" />
+                <img
+                  src="images/foto-saya.jpg"
+                  alt="Foto Sausan Syakira R"
+                  width="800"
+                  height="1067"
+                  fetchpriority="high"
+                  class="hero__photo-img"
+                  id="profile-photo-img"
+                />
+              </picture>
+              <div class="hero__photo-fallback" id="profile-photo-fallback" hidden aria-label="Inisial Sausan Syakira R">
+                <span>SS</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator Scroll -->
+      <a href="#tentang" class="hero__scroll" aria-label="Gulir ke bagian Tentang Saya">
+        <span class="hero__scroll-mouse" aria-hidden="true">
+          <span class="hero__scroll-wheel"></span>
+        </span>
+        <span class="hero__scroll-text">Gulir ke bawah</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         TENTANG SAYA (COUNTER + BENTO GRID 7 KARTU + SEDANG DIPELAJARI)
+         ========================================================= -->
+    <section id="tentang" class="section section--about">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <span class="section__eyebrow">Tentang Saya</span>
+          <h2 class="section__title">Mengenal lebih dekat</h2>
+          <p class="section__desc">
+            Sedikit gambaran tentang perjalanan kuliah, minat, cara belajar, dan hal-hal yang saya nikmati saat ini.
+          </p>
+        </div>
+
+        <!-- Counter Statistik Animasi -->
+        <div class="stats-bar" data-reveal data-reveal-delay="80" aria-label="Ringkasan akademik">
+          <div class="stats-bar__item">
+            <span class="stats-bar__value" data-count-target="7">7</span>
+            <span class="stats-bar__label">Mata Kuliah</span>
+          </div>
+          <div class="stats-bar__item">
+            <span class="stats-bar__value" data-count-target="21">21</span>
+            <span class="stats-bar__label">SKS</span>
+          </div>
+          <div class="stats-bar__item">
+            <span class="stats-bar__value">Semester <span data-count-target="5">5</span></span>
+            <span class="stats-bar__label">Status Saat Ini</span>
+          </div>
+          <div class="stats-bar__item">
+            <span class="stats-bar__value" data-count-target="2024">2024</span>
+            <span class="stats-bar__label">Angkatan</span>
+          </div>
+        </div>
+
+        <!-- Bento Grid (7 Kartu) -->
+        <div class="bento">
+          <!-- Kartu 1: Perkenalan -->
+          <article class="bento__card bento__card--intro" data-reveal>
+            <div class="bento__card-head">
+              <span class="bento__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <h3 class="bento__title">Perkenalan</h3>
+            </div>
+            <p class="bento__text bento__text--lead">
+              Halo, saya Sausan Syakira R, mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung angkatan 2024 yang saat ini berada di semester 5. Saya mudah tertarik pada hal-hal baru, dan kalau sudah menyukai sesuatu, biasanya saya akan terus menekuninya.
+            </p>
+          </article>
+
+          <!-- Kartu 2: Pendidikan (Mini Timeline) -->
+          <article class="bento__card bento__card--edu" data-reveal data-reveal-delay="60">
+            <div class="bento__card-head">
+              <span class="bento__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </span>
+              <h3 class="bento__title">Pendidikan</h3>
+            </div>
+            <ol class="mini-timeline">
+              <li class="mini-timeline__item">
+                <span class="mini-timeline__dot" aria-hidden="true"></span>
+                <div>
+                  <p class="mini-timeline__title">UIN Sunan Gunung Djati Bandung</p>
+                  <p class="mini-timeline__meta">S1 Teknik Informatika</p>
+                </div>
+              </li>
+              <li class="mini-timeline__item">
+                <span class="mini-timeline__dot mini-timeline__dot--active" aria-hidden="true"></span>
+                <div>
+                  <p class="mini-timeline__title">Angkatan 2024 &middot; Semester 5</p>
+                  <p class="mini-timeline__meta">Aktif mengikuti perkuliahan &amp; praktikum</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Kartu 3: Minat -->
+          <article class="bento__card bento__card--interest" data-reveal data-reveal-delay="100">
+            <div class="bento__card-head">
+              <span class="bento__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </span>
+              <h3 class="bento__title">Minat</h3>
+            </div>
+            <p class="bento__text">
+              Saya tertarik untuk terus mengeksplorasi dunia teknologi dan menemukan bidang yang paling sesuai dengan diri saya. Saat ini saya masih dalam tahap menjelajah, mencoba berbagai hal supaya bisa menemukan arah yang tepat.
+            </p>
+          </article>
+
+          <!-- Kartu 4: Karakter & Cara Belajar -->
+          <article class="bento__card bento__card--learning" data-reveal data-reveal-delay="140">
+            <div class="bento__card-head">
+              <span class="bento__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                </svg>
+              </span>
+              <h3 class="bento__title">Karakter &amp; Cara Belajar</h3>
+            </div>
+            <p class="bento__text">
+              Saya belajar paling baik dengan mencoba langsung. Rasa penasaran jadi bahan bakar utama saya, dan saya paling menikmati prosesnya ketika bisa bereksplorasi dengan bebas.
+            </p>
+          </article>
+
+          <!-- Kartu 5: Hobi -->
+          <article class="bento__card bento__card--hobbies" data-reveal data-reveal-delay="180">
+            <div class="bento__card-head">
+              <span class="bento__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+              </span>
+              <h3 class="bento__title">Hobi</h3>
+            </div>
+            <ul class="chip-list" aria-label="Daftar hobi">
+              <li class="chip">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M7 3v18"></path>
+                  <path d="M17 3v18"></path>
+                  <path d="M3 7.5h4"></path>
+                  <path d="M3 12h18"></path>
+                  <path d="M3 16.5h4"></path>
+                  <path d="M17 7.5h4"></path>
+                  <path d="M17 16.5h4"></path>
+                </svg>
+                <span>Menonton</span>
+              </li>
+              <li class="chip">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>Membaca Novel</span>
+              </li>
+              <li class="chip">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <span>Bernyanyi</span>
+              </li>
+            </ul>
+            <p class="bento__text">
+              Di sela kesibukan kuliah, kegiatan-kegiatan ini jadi ruang istirahat yang menyenangkan untuk mengisi ulang energi. Menikmati cerita dan melodi selalu membuat suasana hati terasa lebih hangat dan tenang.
+            </p>
+          </article>
+
+          <!-- Kartu 6: Tools Favorit -->
+          <article class="bento__card bento__card--tool" data-reveal data-reveal-delay="220">
+            <div class="bento__card-head">
+              <span class="bento__icon bento__icon--figma" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
+                  <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
+                  <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
+                  <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path>
+                  <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>
+                </svg>
+              </span>
+              <div>
+                <h3 class="bento__title">Tools Favorit</h3>
+                <span class="bento__badge">Figma</span>
+              </div>
+            </div>
+            <p class="bento__text">
+              Figma jadi tools favorit saya karena selalu seru ketika saya mengeksplorasi desain dan tata letak di dalamnya.
+            </p>
+          </article>
+
+          <!-- Kartu 7: Fun Fact -->
+          <article class="bento__card bento__card--funfact" data-reveal data-reveal-delay="260">
+            <div class="bento__card-head">
+              <span class="bento__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                </svg>
+              </span>
+              <h3 class="bento__title">Fun Fact</h3>
+            </div>
+            <p class="bento__text bento__text--quote">
+              &ldquo;Kalau sudah suka dengan suatu hal, saya bisa melakukannya berulang kali tanpa cepat bosan.&rdquo;
+            </p>
+          </article>
+        </div>
+
+        <!-- Baris "Sedang Dipelajari di Kuliah" -->
+        <div class="learning-strip" data-reveal data-reveal-delay="120">
+          <div class="learning-strip__header">
+            <h3 class="learning-strip__title">Sedang dipelajari di kuliah</h3>
+            <span class="learning-strip__note">Materi perkuliahan yang sedang dieksplorasi saat ini (bukan klaim keahlian)</span>
+          </div>
+          <ul class="chip-list chip-list--learning" aria-label="Teknologi yang sedang dipelajari di kuliah">
+            <li class="chip chip--tech">HTML</li>
+            <li class="chip chip--tech">CSS</li>
+            <li class="chip chip--tech">JavaScript</li>
+            <li class="chip chip--tech">TypeScript</li>
+            <li class="chip chip--tech">React</li>
+            <li class="chip chip--tech">Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MATA KULIAH SEMESTER INI (INTERAKTIF VIA JS)
+         ========================================================= -->
+    <section id="matakuliah" class="section section--courses">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <span class="section__eyebrow">Akademik &middot; Semester 5</span>
+          <h2 class="section__title">Mata Kuliah Semester Ini</h2>
+          <p class="section__desc">
+            Filter berdasarkan hari, cari nama mata kuliah atau dosen, atau ubah ke tampilan jadwal mingguan.
+          </p>
+        </div>
+
+        <!-- Toolbar Kontrol Mata Kuliah -->
+        <div class="courses-toolbar" data-reveal data-reveal-delay="60">
+          <div class="courses-toolbar__top">
+            <!-- Pencarian -->
+            <div class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <label for="course-search" class="sr-only">Cari mata kuliah atau dosen</label>
+              <input
+                type="search"
+                id="course-search"
+                class="search-box__input"
+                placeholder="Cari mata kuliah atau dosen..."
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Toggle Grid / Jadwal Mingguan -->
+            <div class="view-toggle" role="group" aria-label="Mode tampilan mata kuliah">
+              <button
+                type="button"
+                class="view-toggle__btn is-active"
+                id="view-grid-btn"
+                data-view="grid"
+                aria-pressed="true"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                  <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+                </svg>
+                <span>Grid</span>
+              </button>
+              <button
+                type="button"
+                class="view-toggle__btn"
+                id="view-schedule-btn"
+                data-view="schedule"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                  <path d="M16 2v4"></path>
+                  <path d="M8 2v4"></path>
+                  <path d="M3 10h18"></path>
+                </svg>
+                <span>Jadwal Mingguan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Hari + Ringkasan SKS -->
+          <div class="courses-toolbar__bottom">
+            <div class="day-filter" role="tablist" aria-label="Filter berdasarkan hari">
+              <button type="button" class="day-filter__btn is-active" data-day="Semua" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="day-filter__btn" data-day="Senin" role="tab" aria-selected="false">Senin</button>
+              <button type="button" class="day-filter__btn" data-day="Selasa" role="tab" aria-selected="false">Selasa</button>
+              <button type="button" class="day-filter__btn" data-day="Rabu" role="tab" aria-selected="false">Rabu</button>
+              <button type="button" class="day-filter__btn" data-day="Kamis" role="tab" aria-selected="false">Kamis</button>
+              <button type="button" class="day-filter__btn" data-day="Jumat" role="tab" aria-selected="false">Jumat</button>
+            </div>
+
+            <div class="courses-summary" id="courses-summary" aria-live="polite">
+              Menampilkan <strong>7</strong> mata kuliah &middot; <strong>21 SKS</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontainer Render Mata Kuliah (diisi via js/main.js) -->
+        <div id="courses-container" class="courses-grid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div id="courses-empty" class="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <h3 class="empty-state__title">Mata kuliah tidak ditemukan</h3>
+          <p class="empty-state__desc">
+            Tidak ada mata kuliah atau dosen yang cocok dengan filter dan kata kunci pencarian saat ini.
+          </p>
+          <button type="button" class="btn btn--secondary" id="reset-course-filter">
+            Atur ulang filter
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROYEK (TUGAS KULIAH)
+         ========================================================= -->
+    <section id="proyek" class="section section--projects">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <span class="section__eyebrow">Portofolio Tugas</span>
+          <h2 class="section__title">Proyek Kuliah</h2>
+          <p class="section__desc">
+            Kumpulan proyek praktikum Pengembangan Aplikasi Web yang sedang disiapkan sepanjang semester ini.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Proyek 1 -->
+          <article class="project-card" data-reveal>
+            <div class="project-card__top">
+              <span class="project-card__number">01</span>
+              <span class="badge badge--soon">Segera hadir</span>
+            </div>
+            <h3 class="project-card__title">Tugas 6: Task Manager (TypeScript + Vite)</h3>
+            <p class="project-card__desc">
+              Aplikasi pengelolaan daftar tugas sederhana dengan pengetikan statis menggunakan TypeScript dan lingkungan pengembangan cepat berbasis Vite.
+            </p>
+            <ul class="project-card__tags" aria-label="Teknologi proyek">
+              <li>TypeScript</li>
+              <li>Vite</li>
+              <li>HTML &amp; CSS</li>
+            </ul>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--primary btn--sm" aria-label="Lihat Demo Tugas 6 (segera hadir)">
+                <span>Lihat Demo</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <a href="#" class="btn btn--secondary btn--sm" aria-label="Buka repositori GitHub Tugas 6 (segera hadir)">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Proyek 2 -->
+          <article class="project-card" data-reveal data-reveal-delay="80">
+            <div class="project-card__top">
+              <span class="project-card__number">02</span>
+              <span class="badge badge--soon">Segera hadir</span>
+            </div>
+            <h3 class="project-card__title">Tugas 7: Aplikasi React (Component-Based UI)</h3>
+            <p class="project-card__desc">
+              Eksplorasi pembangunan antarmuka web modern dengan pendekatan komponen modular, pengelolaan state, dan props di React.
+            </p>
+            <ul class="project-card__tags" aria-label="Teknologi proyek">
+              <li>React</li>
+              <li>JavaScript</li>
+              <li>Component UI</li>
+            </ul>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--primary btn--sm" aria-label="Lihat Demo Tugas 7 (segera hadir)">
+                <span>Lihat Demo</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <a href="#" class="btn btn--secondary btn--sm" aria-label="Buka repositori GitHub Tugas 7 (segera hadir)">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Proyek 3 -->
+          <article class="project-card" data-reveal data-reveal-delay="160">
+            <div class="project-card__top">
+              <span class="project-card__number">03</span>
+              <span class="badge badge--soon">Segera hadir</span>
+            </div>
+            <h3 class="project-card__title">Tugas 8: Aplikasi React + Router + API</h3>
+            <p class="project-card__desc">
+              Aplikasi web multi-halaman dengan navigasi sisi klien menggunakan React Router serta integrasi pengambilan data dinamis dari REST API.
+            </p>
+            <ul class="project-card__tags" aria-label="Teknologi proyek">
+              <li>React</li>
+              <li>React Router</li>
+              <li>REST API</li>
+            </ul>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--primary btn--sm" aria-label="Lihat Demo Tugas 8 (segera hadir)">
+                <span>Lihat Demo</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <a href="#" class="btn btn--secondary btn--sm" aria-label="Buka repositori GitHub Tugas 8 (segera hadir)">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KONTAK
+         ========================================================= -->
+    <section id="kontak" class="section section--contact">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <div class="contact-card__intro">
+            <span class="section__eyebrow">Kontak</span>
+            <h2 class="section__title">Mari terhubung</h2>
+            <p class="section__desc">
+              Terbuka untuk berdiskusi seputar perkuliahan, eksplorasi teknologi, atau sekadar menyapa.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Email + Salin Email -->
+            <div class="contact-item contact-item--email">
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="contact-item__body">
+                <span class="contact-item__label">Email</span>
+                <a href="mailto:sausansyakiraa@gmail.com" class="contact-item__value link-animated">
+                  sausansyakiraa@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm contact-item__copy"
+                id="copy-email-btn"
+                data-email="sausansyakiraa@gmail.com"
+                aria-label="Salin alamat email sausansyakiraa@gmail.com"
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span id="copy-email-label">Salin email</span>
+              </button>
+            </div>
+
+            <!-- GitHub -->
+            <a
+              href="https://github.com/sausansyakiraa"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item contact-item--link"
+            >
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </div>
+              <div class="contact-item__body">
+                <span class="contact-item__label">GitHub</span>
+                <span class="contact-item__value">github.com/sausansyakiraa</span>
+              </div>
+              <svg class="contact-item__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href="https://instagram.com/snsyrrsy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item contact-item--link"
+            >
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="contact-item__body">
+                <span class="contact-item__label">Instagram</span>
+                <span class="contact-item__value">@snsyrrsy</span>
+              </div>
+              <svg class="contact-item__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+
+            <!-- Dicoding -->
+            <a
+              href="https://www.dicoding.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item contact-item--link"
+            >
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div class="contact-item__body">
+                <span class="contact-item__label">Dicoding</span>
+                <span class="contact-item__value">dicoding.com</span>
+                <span class="contact-item__note">untuk belajar lebih banyak tentang teknologi</span>
+              </div>
+              <svg class="contact-item__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER MINIMALIS
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2026 Sausan Syakira R</p>
     </div>
+  </footer>
 
-</section>
+  <!-- Tombol Kembali ke Atas -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Kembali ke atas"
+    hidden
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
 
-      <section id="tentang">
-        <h2>Tentang Saya</h2>
-
-        <h3>Minat</h3>
-        <p>
-          Saya tertarik untuk terus mengeksplorasi dunia teknologi dan menemukan
-          bidang yang paling sesuai dengan diri saya.
-        </p>
-
-        <h3>Fun Fact</h3>
-        <p>
-          Kalau sudah suka dengan suatu hal, saya bisa melakukannya berulang
-          kali tanpa cepat bosan.
-        </p>
-
-        <p>
-          Kunjungi
-          <a
-            href="https://www.dicoding.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Dicoding
-          </a>
-          untuk belajar lebih banyak tentang teknologi.
-        </p>
-      </section>
-
-      <section id="matakuliah">
-        <h2>Mata Kuliah Semester Ini</h2>
-
-        <table>
-          <caption>
-            Daftar mata kuliah semester ini
-          </caption>
-
-          <thead>
-            <tr>
-              <th scope="col">No</th>
-              <th scope="col">Mata Kuliah</th>
-              <th scope="col">SKS</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Manajemen Basis Data &amp; Praktikum</td>
-              <td>3</td>
-            </tr>
-
-            <tr>
-              <td>2</td>
-              <td>Jaringan Komputer &amp; Praktikum</td>
-              <td>3</td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Pengembangan Aplikasi Mobile &amp; Praktikum</td>
-              <td>3</td>
-            </tr>
-
-            <tr>
-              <td>4</td>
-              <td>Pengembangan Aplikasi Web &amp; Praktikum</td>
-              <td>3</td>
-            </tr>
-
-            <tr>
-              <td>5</td>
-              <td>Interaksi Manusia dan Komputer</td>
-              <td>3</td>
-            </tr>
-
-            <tr>
-              <td>6</td>
-              <td>Intelegensia Buatan</td>
-              <td>3</td>
-            </tr>
-
-            <tr>
-              <td>7</td>
-              <td>Manajemen Proyek Perangkat Lunak</td>
-              <td>3</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </main>
-
-    <footer>
-      <p>&copy; 2026 Sausan Syakira R</p>
-    </footer>
-  </body>
+  <!-- Relative script path for subfolder deployment -->
+  <script src="js/main.js" defer></script>
+</body>
 </html>
