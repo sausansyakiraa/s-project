@@ -6,11 +6,10 @@
 /* --------------------------------------------------------------------------
    1. DESIGN TOKENS (CSS VARIABLES)
    Cara ganti warna aksen: ubah --accent, --accent-hover, --accent-soft,
-   dan --accent-rgb di bawah ini.
-   Pilihan aksen yang disarankan:
-   - Indigo (aktif):     #4F46E5 | hover: #4338CA | rgb: 79, 70, 229
-   - Emerald:            #059669 | hover: #047857 | rgb: 5, 150, 105
-   - Terracotta:         #C2410C | hover: #9A3412 | rgb: 194, 65, 12
+   --accent-contrast, dan --accent-rgb di bawah ini.
+   Aktif:
+   - Light mode (Lilac): #7C5CD6 | hover: #6A49C4 | soft: #F1ECFC
+   - Dark mode (Pink):   #F5A3C7 | hover: #F9BAD6 | contrast: #1A1020
    -------------------------------------------------------------------------- */
 :root {
   /* Palet Light Mode */
@@ -24,12 +23,12 @@
   --text-secondary: #52525B;
   --text-muted: #71717A;
 
-  /* Warna Aksen Tunggal: Indigo */
-  --accent: #4F46E5;
-  --accent-hover: #4338CA;
-  --accent-rgb: 79, 70, 229;
-  --accent-soft: rgba(var(--accent-rgb), 0.1);
-  --accent-soft-strong: rgba(var(--accent-rgb), 0.16);
+  /* Warna Aksen Tunggal: Lilac (Light Mode) */
+  --accent: #7C5CD6;
+  --accent-hover: #6A49C4;
+  --accent-rgb: 124, 92, 214;
+  --accent-soft: #F1ECFC;
+  --accent-soft-strong: rgba(var(--accent-rgb), 0.18);
   --accent-contrast: #FFFFFF;
 
   /* Border tipis semi-transparan */
@@ -87,13 +86,13 @@
   --text-secondary: #B4B4BD;
   --text-muted: #8E8E99;
 
-  /* Aksen sedikit lebih cerah agar kontras optimal di latar gelap */
-  --accent: #818CF8;
-  --accent-hover: #A5B4FC;
-  --accent-rgb: 129, 140, 248;
-  --accent-soft: rgba(var(--accent-rgb), 0.14);
+  /* Warna Aksen Tunggal: Pink Soft (Dark Mode) */
+  --accent: #F5A3C7;
+  --accent-hover: #F9BAD6;
+  --accent-rgb: 245, 163, 199;
+  --accent-soft: rgba(245, 163, 199, 0.14);
   --accent-soft-strong: rgba(var(--accent-rgb), 0.24);
-  --accent-contrast: #0F0F12;
+  --accent-contrast: #1A1020;
 
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
@@ -183,6 +182,11 @@ ol {
   border-radius: 6px;
 }
 
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -221,7 +225,7 @@ ol {
 }
 
 /* --------------------------------------------------------------------------
-   3. SCROLL PROGRESS BAR & CUSTOM CURSOR
+   3. SCROLL PROGRESS BAR
    -------------------------------------------------------------------------- */
 .scroll-progress {
   position: fixed;
@@ -241,55 +245,6 @@ ol {
   transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.6));
   transition: transform 0.08s linear;
-}
-
-/* Custom Cursor: hanya tampil di perangkat dengan pointer halus (mouse) */
-.cursor-dot,
-.cursor-ring {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .has-custom-cursor .cursor-dot,
-  .has-custom-cursor .cursor-ring {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease), height var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-  }
-
-  .has-custom-cursor .cursor-dot {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    background: var(--accent);
-  }
-
-  .has-custom-cursor .cursor-ring {
-    width: 30px;
-    height: 30px;
-    margin: -15px 0 0 -15px;
-    border: 1.5px solid rgba(var(--accent-rgb), 0.45);
-    background: transparent;
-  }
-
-  .has-custom-cursor .cursor-dot.is-visible,
-  .has-custom-cursor .cursor-ring.is-visible {
-    opacity: 1;
-  }
-
-  .has-custom-cursor .cursor-ring.is-hover {
-    width: 44px;
-    height: 44px;
-    margin: -22px 0 0 -22px;
-    border-color: var(--accent);
-    background: rgba(var(--accent-rgb), 0.08);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -400,7 +355,7 @@ ol {
 
 .navbar__link:hover,
 .navbar__link.is-active {
-  color: var(--accent);
+  color: var(--accent-hover);
   background: var(--accent-soft);
 }
 
@@ -633,7 +588,7 @@ ol {
   margin-bottom: 18px;
   border-radius: var(--radius-full);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-hover);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1313,7 +1268,7 @@ ol {
 
 .badge--day {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .badge--sks {
@@ -1329,7 +1284,7 @@ ol {
 
 .badge--soon {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .course-card__title {
@@ -1965,10 +1920,5 @@ ol {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
   }
 }

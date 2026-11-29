@@ -726,59 +726,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. CUSTOM CURSOR HALUS (HANYA DESKTOP MOUSE)
-     ------------------------------------------------------------------------ */
-  function initCustomCursor() {
-    if (!hasFinePointer || prefersReducedMotion) return;
-
-    const dot = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-    if (!dot || !ring) return;
-
-    document.documentElement.classList.add('has-custom-cursor');
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let visible = false;
-
-    const interactiveSelector = 'a, button, input, .bento__card, .course-card, .project-card';
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = 'translate3d(' + mouseX + 'px, ' + mouseY + 'px, 0)';
-
-      if (!visible) {
-        visible = true;
-        ringX = mouseX;
-        ringY = mouseY;
-        dot.classList.add('is-visible');
-        ring.classList.add('is-visible');
-      }
-
-      const isInteractive = Boolean(e.target.closest(interactiveSelector));
-      ring.classList.toggle('is-hover', isInteractive);
-    });
-
-    document.addEventListener('mouseleave', () => {
-      visible = false;
-      dot.classList.remove('is-visible');
-      ring.classList.remove('is-visible');
-    });
-
-    function animateRing() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.transform = 'translate3d(' + ringX.toFixed(1) + 'px, ' + ringY.toFixed(1) + 'px, 0)';
-      requestAnimationFrame(animateRing);
-    }
-
-    requestAnimationFrame(animateRing);
-  }
-
-  /* ------------------------------------------------------------------------
      INIT SEMUA FITUR SAAT DOM SIAP
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -792,6 +739,5 @@
     initCopyEmail();
     initScrollEffects();
     initButtonEffects();
-    initCustomCursor();
   });
 })();
